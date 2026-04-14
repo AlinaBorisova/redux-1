@@ -28,7 +28,7 @@
   },
   "include": [
     "src"
-  ],
+, "public/__data__"  ],
   "exclude": [
     "node_modules"
   ]
