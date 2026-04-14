@@ -8,18 +8,19 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/store';
 import { fetchContacts, contactsSetFiltersActionCreator } from 'src/redux/actions';
 import { AppDispatch } from 'src/redux/store';
+import { fetchGroups } from 'src/redux/actionsGroups';
 
 
-export const ContactListPage = memo<CommonPageProps>(({
-  groupContactsState
-}) => {
+export const ContactListPage = memo<CommonPageProps>(() => {
   const contacts = useSelector((state: RootState) => state.contacts.contacts);
+  const groups = useSelector((state: RootState) => state.groups.groups);
   const loading = useSelector((state: RootState) => state.contacts.loading);
   const filters = useSelector((state: RootState) => state.contacts.filters);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     dispatch(fetchContacts());
+    dispatch(fetchGroups());
   }, []);
 
   const filteredContacts = useMemo(() => contacts.filter((contact) => {
@@ -28,10 +29,10 @@ export const ContactListPage = memo<CommonPageProps>(({
       .includes(filters.name.toLowerCase());
 
     const groupMatch = !filters.groupId ||
-      groupContactsState[0].find(group => group.id === filters.groupId)?.contactIds.includes(contact.id);
+      groups.find(group => group.id === filters.groupId)?.contactIds.includes(contact.id);
 
     return nameMatch && groupMatch;
-  }), [contacts, filters]);
+  }), [contacts, filters, groups]);
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
     dispatch(contactsSetFiltersActionCreator({
@@ -43,7 +44,7 @@ export const ContactListPage = memo<CommonPageProps>(({
   return (
     <Row xxl={1}>
       <Col className="mb-3">
-        <FilterForm groupContactsList={groupContactsState[0]} initialValues={filters} onSubmit={onSubmit} />
+        <FilterForm groupContactsList={groups} initialValues={filters} onSubmit={onSubmit} />
       </Col>
       <Col>
         {loading ? <div>Loading...</div> : (
