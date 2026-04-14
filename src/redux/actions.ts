@@ -6,6 +6,8 @@ export const CONTACTS_FETCH_START = 'CONTACTS_FETCH_START' as const;
 export const CONTACTS_FETCH_SUCCESS = 'CONTACTS_FETCH_SUCCESS' as const;
 export const CONTACTS_FETCH_ERROR = 'CONTACTS_FETCH_ERROR' as const;
 
+export const CONTACTS_SET_FILTERS = 'CONTACTS_SET_FILTERS' as const;
+
 interface ContactsFetchStartAction {
   type: typeof CONTACTS_FETCH_START;
 };
@@ -24,6 +26,16 @@ interface ContactsFetchErrorAction {
   };
 };
 
+interface ContactsSetFiltersAction {
+  type: typeof CONTACTS_SET_FILTERS;
+  payload: {
+    filters: {
+      name: string;
+      groupId: string;
+    };
+  };
+};
+
 export const contactsFetchStartActionCreator = () => ({
   type: CONTACTS_FETCH_START,
 });
@@ -39,6 +51,13 @@ export const contactsFetchErrorActionCreator = (error: string) => ({
   type: CONTACTS_FETCH_ERROR,
   payload: {
     error,
+  }
+});
+
+export const contactsSetFiltersActionCreator = (filters: { name: string; groupId: string; }) => ({
+  type: CONTACTS_SET_FILTERS,
+  payload: {
+    filters,
   }
 });
 
@@ -68,4 +87,5 @@ export const fetchContacts = (): ThunkAction<void, RootState, unknown, ContactsA
 export type ContactsAction = 
   ContactsFetchStartAction 
 | ContactsFetchSuccessAction
-| ContactsFetchErrorAction;
+| ContactsFetchErrorAction
+| ContactsSetFiltersAction;
