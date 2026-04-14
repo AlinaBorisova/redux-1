@@ -6,7 +6,7 @@ import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
 import { ContactDto } from 'src/types/dto/ContactDto';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/store';
-import { fetchContacts, contactsSetFiltersActionCreator } from 'src/redux/actions';
+import { fetchContacts, contactsSetFiltersActionCreator } from 'src/redux/actionsContactsList';
 import { AppDispatch } from 'src/redux/store';
 import { fetchGroups } from 'src/redux/actionsGroups';
 

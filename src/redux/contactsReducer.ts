@@ -1,5 +1,5 @@
 import { ContactDto } from "src/types/dto/ContactDto";
-import { ContactsAction, CONTACTS_FETCH_ERROR, CONTACTS_FETCH_START, CONTACTS_FETCH_SUCCESS, CONTACTS_SET_FILTERS } from "./actions";
+import { ContactsAction, CONTACTS_FETCH_ERROR, CONTACTS_FETCH_START, CONTACTS_FETCH_SUCCESS, CONTACTS_SET_FILTERS } from "./actionsContactsList";
 
 interface ContactsState {
   contacts: ContactDto[];
