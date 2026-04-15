@@ -18,9 +18,13 @@ export const ContactListPage = memo(() => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(fetchContacts());
-    dispatch(fetchGroups());
-  }, [dispatch]);
+    if (contacts.length === 0) {
+      dispatch(fetchContacts());
+    }
+    if (groups.length === 0) {
+      dispatch(fetchGroups());
+    }
+  }, [dispatch, contacts.length, groups.length]);
 
   const filteredContacts = useMemo(() => contacts.filter((contact) => {
     const nameMatch = contact.name

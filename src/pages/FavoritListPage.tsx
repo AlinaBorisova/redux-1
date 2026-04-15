@@ -13,9 +13,13 @@ export const FavoritListPage = memo(() => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(fetchContacts());
-    dispatch(fetchFavorite());
-  }, [dispatch]);
+    if (contacts.length === 0) {
+      dispatch(fetchContacts());
+    }
+    if (favorite.length === 0) {
+      dispatch(fetchFavorite());
+    }
+  }, [dispatch, contacts.length, favorite.length]);
 
   const filteredContacts = useMemo(() => {
     return contacts.filter((contact) => {

@@ -11,8 +11,10 @@ export const GroupListPage = memo(() => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(fetchGroups());
-  }, [dispatch]);
+    if (groups.length === 0) {
+      dispatch(fetchGroups());
+    }
+  }, [dispatch, groups.length]);
 
   return (
     <Row xxl={4}>

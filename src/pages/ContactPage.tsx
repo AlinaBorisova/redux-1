@@ -15,8 +15,10 @@ export const ContactPage = memo(() => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(fetchContacts());
-  }, [dispatch]);
+    if (contacts.length === 0) {
+      dispatch(fetchContacts());
+    }
+  }, [dispatch, contacts.length]);
 
   const contact = useMemo(() => {
     return contacts.find(({ id }) => id === contactId);

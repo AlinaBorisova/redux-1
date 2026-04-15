@@ -19,9 +19,13 @@ export const GroupPage = memo(() => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(fetchContacts());
-    dispatch(fetchGroups());
-  }, [dispatch]);
+    if (contacts.length === 0) {
+      dispatch(fetchContacts());
+    }
+    if (groups.length === 0) {
+      dispatch(fetchGroups());
+    }
+  }, [dispatch, contacts.length, groups.length]);
 
   const groupContacts = useMemo(() => {
     return groups.find(({ id }) => id === groupId);
