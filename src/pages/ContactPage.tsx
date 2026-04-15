@@ -1,26 +1,32 @@
-import React, {FC, useEffect, useState} from 'react';
+import {FC, useEffect, useMemo} from 'react';
 import {CommonPageProps} from './types';
 import {Col, Row} from 'react-bootstrap';
 import {useParams} from 'react-router-dom';
-import {ContactDto} from 'src/types/dto/ContactDto';
 import {ContactCard} from 'src/components/ContactCard';
 import {Empty} from 'src/components/Empty';
+import { AppDispatch, RootState } from 'src/redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchContacts } from 'src/redux/actionsContactsList';
 
 
-export const ContactPage: FC<CommonPageProps> = ({
-  contactsState
-}) => {
+export const ContactPage: FC<CommonPageProps> = () => {
   const {contactId} = useParams<{ contactId: string }>();
-  const [contact, setContact] = useState<ContactDto>();
+  const contacts = useSelector((state: RootState) => state.contacts.contacts);
+  const loading = useSelector((state: RootState) => state.contacts.loading);
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    setContact(() => contactsState[0].find(({id}) => id === contactId));
-  }, [contactId]);
+    dispatch(fetchContacts());
+  }, []);
+
+  const contact = useMemo(() => {
+    return contacts.find(({id}) => id === contactId);
+  }, [contacts, contactId]);
 
   return (
     <Row xxl={3}>
       <Col className={'mx-auto'}>
-        {contact ? <ContactCard contact={contact} /> : <Empty />}
+        {loading ? <div>Loading...</div> : contact ? <ContactCard contact={contact} /> : <Empty />}
       </Col>
     </Row>
   );
