@@ -1,4 +1,4 @@
-import {FC, useEffect, useMemo} from 'react';
+import {FC, memo, useEffect, useMemo} from 'react';
 import {CommonPageProps} from './types';
 import {Col, Row} from 'react-bootstrap';
 import {useParams} from 'react-router-dom';
@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchContacts } from 'src/redux/actionsContactsList';
 
 
-export const ContactPage: FC<CommonPageProps> = () => {
+export const ContactPage = memo<CommonPageProps>(() => {
   const {contactId} = useParams<{ contactId: string }>();
   const contacts = useSelector((state: RootState) => state.contacts.contacts);
   const loading = useSelector((state: RootState) => state.contacts.loading);
@@ -30,4 +30,4 @@ export const ContactPage: FC<CommonPageProps> = () => {
       </Col>
     </Row>
   );
-};
+});
