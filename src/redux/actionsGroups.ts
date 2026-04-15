@@ -54,7 +54,6 @@ export const fetchGroups = (): ThunkAction<void, RootState, unknown, GroupsActio
         throw new Error('Failed to fetch groups');
       }
       const dataJson = await response.json();
-      console.log("Данные из файла:", dataJson);
 
       dispatch(groupsFetchSuccessActionCreator(dataJson));
     } catch (error) {

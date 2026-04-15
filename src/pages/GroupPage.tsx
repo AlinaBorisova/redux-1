@@ -1,16 +1,16 @@
-import {memo, useEffect, useMemo} from 'react';
-import {Col, Row} from 'react-bootstrap';
-import {useParams} from 'react-router-dom';
-import {GroupContactsCard} from 'src/components/GroupContactsCard';
-import {Empty} from 'src/components/Empty';
-import {ContactCard} from 'src/components/ContactCard';
+import { memo, useEffect, useMemo } from 'react';
+import { Col, Row } from 'react-bootstrap';
+import { useParams } from 'react-router-dom';
+import { GroupContactsCard } from 'src/components/GroupContactsCard';
+import { Empty } from 'src/components/Empty';
+import { ContactCard } from 'src/components/ContactCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from 'src/redux/store';
 import { fetchContacts } from 'src/redux/actionsContactsList';
 import { fetchGroups } from 'src/redux/actionsGroups';
 
 export const GroupPage = memo(() => {
-  const {groupId} = useParams<{ groupId: string }>();
+  const { groupId } = useParams<{ groupId: string }>();
   const contacts = useSelector((state: RootState) => state.contacts.contacts);
   const groups = useSelector((state: RootState) => state.groups.groups);
   const contactsLoading = useSelector((state: RootState) => state.contacts.loading);
@@ -24,11 +24,11 @@ export const GroupPage = memo(() => {
   }, [dispatch]);
 
   const groupContacts = useMemo(() => {
-    return groups.find(({id}) => id === groupId);
+    return groups.find(({ id }) => id === groupId);
   }, [groups, groupId]);
 
   const contactsInGroup = useMemo(() => {
-    return contacts.filter(({id}) => groupContacts?.contactIds.includes(id));
+    return contacts.filter(({ id }) => groupContacts?.contactIds.includes(id));
   }, [contacts, groupContacts]);
 
   return (

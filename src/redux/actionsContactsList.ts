@@ -74,7 +74,6 @@ export const fetchContacts = (): ThunkAction<void, RootState, unknown, ContactsA
         throw new Error('Failed to fetch contacts');
       }
       const dataJson = await response.json();
-      console.log("Данные из файла:", dataJson);
 
       dispatch(contactsFetchSuccessActionCreator(dataJson));
     } catch (error) {

@@ -1,5 +1,4 @@
 import { memo, useEffect, useMemo } from 'react';
-import { CommonPageProps } from './types';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
@@ -11,7 +10,7 @@ import { AppDispatch } from 'src/redux/store';
 import { fetchGroups } from 'src/redux/actionsGroups';
 
 
-export const ContactListPage = memo<CommonPageProps>(() => {
+export const ContactListPage = memo(() => {
   const contacts = useSelector((state: RootState) => state.contacts.contacts);
   const groups = useSelector((state: RootState) => state.groups.groups);
   const loading = useSelector((state: RootState) => state.contacts.loading);
@@ -21,7 +20,7 @@ export const ContactListPage = memo<CommonPageProps>(() => {
   useEffect(() => {
     dispatch(fetchContacts());
     dispatch(fetchGroups());
-  }, []);
+  }, [dispatch]);
 
   const filteredContacts = useMemo(() => contacts.filter((contact) => {
     const nameMatch = contact.name

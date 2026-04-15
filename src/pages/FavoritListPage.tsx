@@ -1,5 +1,4 @@
 import { memo, useEffect, useMemo } from 'react';
-import { CommonPageProps } from './types';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,7 +6,7 @@ import { AppDispatch, RootState } from 'src/redux/store';
 import { fetchFavorite } from 'src/redux/actionsFavorite';
 import { fetchContacts } from 'src/redux/actionsContactsList';
 
-export const FavoritListPage = memo<CommonPageProps>(() => {
+export const FavoritListPage = memo(() => {
   const contacts = useSelector((state: RootState) => state.contacts.contacts);
   const favorite = useSelector((state: RootState) => state.favorite.favorite);
   const loading = useSelector((state: RootState) => state.favorite.loading);
