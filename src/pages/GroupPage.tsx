@@ -1,5 +1,4 @@
 import {memo, useEffect, useMemo} from 'react';
-import {CommonPageProps} from './types';
 import {Col, Row} from 'react-bootstrap';
 import {useParams} from 'react-router-dom';
 import {GroupContactsCard} from 'src/components/GroupContactsCard';
@@ -10,11 +9,13 @@ import { AppDispatch, RootState } from 'src/redux/store';
 import { fetchContacts } from 'src/redux/actionsContactsList';
 import { fetchGroups } from 'src/redux/actionsGroups';
 
-export const GroupPage = memo<CommonPageProps>(() => {
+export const GroupPage = memo(() => {
   const {groupId} = useParams<{ groupId: string }>();
   const contacts = useSelector((state: RootState) => state.contacts.contacts);
   const groups = useSelector((state: RootState) => state.groups.groups);
-  const loading = useSelector((state: RootState) => state.groups.loading);
+  const contactsLoading = useSelector((state: RootState) => state.contacts.loading);
+  const groupsLoading = useSelector((state: RootState) => state.groups.loading);
+  const loading = groupsLoading || contactsLoading;
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
