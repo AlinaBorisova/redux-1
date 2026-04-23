@@ -5,26 +5,19 @@ import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
 import { ContactDto } from 'src/types/dto/ContactDto';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/store';
-import { fetchContacts, contactsSetFiltersActionCreator } from 'src/redux/actionsContactsList';
 import { AppDispatch } from 'src/redux/store';
+import { setFilters, useGetContactsQuery } from 'src/redux/contacts';
 import { fetchGroups } from 'src/redux/actionsGroups';
 
-
 export const ContactListPage = memo(() => {
-  const contacts = useSelector((state: RootState) => state.contacts.contacts);
+  const { data: contacts = [], isLoading } = useGetContactsQuery();
   const groups = useSelector((state: RootState) => state.groups.groups);
-  const loading = useSelector((state: RootState) => state.contacts.loading);
   const filters = useSelector((state: RootState) => state.contacts.filters);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    if (contacts.length === 0) {
-      dispatch(fetchContacts());
-    }
-    if (groups.length === 0) {
-      dispatch(fetchGroups());
-    }
-  }, [dispatch, contacts.length, groups.length]);
+    dispatch(fetchGroups());
+  }, [dispatch]);
 
   const filteredContacts = useMemo(() => contacts.filter((contact) => {
     const nameMatch = contact.name
@@ -38,7 +31,7 @@ export const ContactListPage = memo(() => {
   }), [contacts, filters, groups]);
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
-    dispatch(contactsSetFiltersActionCreator({
+    dispatch(setFilters({
       name: fv.name || '',
       groupId: fv.groupId || ''
     }));
@@ -50,9 +43,9 @@ export const ContactListPage = memo(() => {
         <FilterForm groupContactsList={groups} initialValues={filters} onSubmit={onSubmit} />
       </Col>
       <Col>
-        {loading ? <div>Loading...</div> : (
+        {isLoading ? <div>Loading...</div> : (
           <Row xxl={4} className="g-4">
-            {filteredContacts.map((contact: ContactDto) => (
+            {filteredContacts?.map((contact: ContactDto) => (
               <Col key={contact.id}>
                 <ContactCard contact={contact} withLink />
               </Col>

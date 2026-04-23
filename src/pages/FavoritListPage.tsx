@@ -4,22 +4,19 @@ import { ContactCard } from 'src/components/ContactCard';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from 'src/redux/store';
 import { fetchFavorite } from 'src/redux/actionsFavorite';
-import { fetchContacts } from 'src/redux/actionsContactsList';
+import { useGetContactsQuery } from 'src/redux/contacts';
 
 export const FavoritListPage = memo(() => {
-  const contacts = useSelector((state: RootState) => state.contacts.contacts);
+  const { data: contacts = [] } = useGetContactsQuery();
   const favorite = useSelector((state: RootState) => state.favorite.favorite);
   const loading = useSelector((state: RootState) => state.favorite.loading);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    if (contacts.length === 0) {
-      dispatch(fetchContacts());
-    }
     if (favorite.length === 0) {
       dispatch(fetchFavorite());
     }
-  }, [dispatch, contacts.length, favorite.length]);
+  }, [dispatch, favorite.length]);
 
   const filteredContacts = useMemo(() => {
     return contacts.filter((contact) => {

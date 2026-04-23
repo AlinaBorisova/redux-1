@@ -1,11 +1,14 @@
 import { combineReducers } from "redux";
 import { configureStore } from '@reduxjs/toolkit'
-import { contactsReducer } from "./contactsReducer";
 import { groupsReducer } from "./groupsReducer";
 import { favoriteReducer } from "./favoriteReducer";
+import { contactsApi } from "./contacts/api";
+import { contactsSlice } from "./contacts/slice";
+import { contactsMiddleware } from "./contacts";
 
 const rootReducer = combineReducers({
-  contacts: contactsReducer,
+  contacts: contactsSlice.reducer,
+  [contactsApi.reducerPath]: contactsApi.reducer,
   groups: groupsReducer,
   favorite: favoriteReducer,
 });
@@ -13,7 +16,9 @@ const rootReducer = combineReducers({
 export const store = configureStore(
   {
     reducer: rootReducer,
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat([]),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat([
+      contactsMiddleware,
+    ]),
   }
 );
 
