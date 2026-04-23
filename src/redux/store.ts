@@ -1,7 +1,6 @@
-import { combineReducers, createStore } from "redux";
+import { combineReducers } from "redux";
+import { configureStore } from '@reduxjs/toolkit'
 import { contactsReducer } from "./contactsReducer";
-import { applyMiddleware } from "redux";
-import { thunk } from 'redux-thunk';
 import { groupsReducer } from "./groupsReducer";
 import { favoriteReducer } from "./favoriteReducer";
 
@@ -11,11 +10,12 @@ const rootReducer = combineReducers({
   favorite: favoriteReducer,
 });
 
-export const store = createStore(
-  rootReducer,
-  undefined,
-  applyMiddleware(thunk)
+export const store = configureStore(
+  {
+    reducer: rootReducer,
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat([]),
+  }
 );
 
-export type RootState = ReturnType<typeof rootReducer>;
+export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
