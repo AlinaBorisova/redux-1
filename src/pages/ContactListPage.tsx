@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
@@ -7,17 +7,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/store';
 import { AppDispatch } from 'src/redux/store';
 import { setFilters, useGetContactsQuery } from 'src/redux/contacts';
-import { fetchGroups } from 'src/redux/actionsGroups';
+import { useGetGroupsQuery } from 'src/redux/groups';
 
 export const ContactListPage = memo(() => {
   const { data: contacts = [], isLoading } = useGetContactsQuery();
-  const groups = useSelector((state: RootState) => state.groups.groups);
+  const { data: groups = [] } = useGetGroupsQuery();
   const filters = useSelector((state: RootState) => state.contacts.filters);
   const dispatch = useDispatch<AppDispatch>();
-
-  useEffect(() => {
-    dispatch(fetchGroups());
-  }, [dispatch]);
 
   const filteredContacts = useMemo(() => contacts.filter((contact) => {
     const nameMatch = contact.name
