@@ -1,10 +1,17 @@
-import { memo } from 'react';
+import { useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
-import { useGetGroupsQuery } from 'src/redux/groups';
+import { groupsStore } from 'src/mobx/groups/store';
+import { observer } from 'mobx-react-lite';
 
-export const GroupListPage = memo(() => {
-  const { data: groups = [], isLoading } = useGetGroupsQuery();
+export const GroupListPage = observer(() => {
+  const { groups, isLoading } = groupsStore;
+
+  useEffect(() => {
+    if (!groups.length) {
+      groupsStore.get();
+    }
+  }, [groups.length]);
 
   return (
     <Row xxl={4}>
