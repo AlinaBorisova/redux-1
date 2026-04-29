@@ -1,28 +1,34 @@
-import { memo, useMemo } from 'react';
+import { useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useGetContactsQuery } from 'src/redux/contacts';
-import { useGetGroupsQuery } from 'src/redux/groups';
+import { observer } from 'mobx-react-lite';
+import { contactsStore } from 'src/mobx/contacts/store';
+import { groupsStore } from 'src/mobx/groups/store';
 
-export const GroupPage = memo(() => {
+export const GroupPage = observer(() => {
   const { groupId } = useParams<{ groupId: string }>();
-  const { data: contacts = [], isLoading: contactsLoading } = useGetContactsQuery();
-  const { data: groups = [], isLoading: groupsLoading } = useGetGroupsQuery();  const loading = groupsLoading || contactsLoading;
+  const { groups, isLoading: groupsLoading } = groupsStore;
+  const { contacts, isLoading: contactsLoading } = contactsStore;
+  const isLoading = groupsLoading || contactsLoading;
 
-  const groupContacts = useMemo(() => {
-    return groups.find(({ id }) => id === groupId);
-  }, [groups, groupId]);
-
-  const contactsInGroup = useMemo(() => {
-    return contacts.filter(({ id }) => groupContacts?.contactIds.includes(id));
-  }, [contacts, groupContacts]);
+  useEffect(() => {
+    if (!groups.length) {
+      groupsStore.get();
+    }
+    if (!contacts.length) {
+      contactsStore.get();
+    }
+  }, [groups.length, contacts.length]);
+  
+  const groupContacts =  groups.find(({ id }) => id === groupId);
+  const contactsInGroup = contacts.filter(({ id }) => groupContacts?.contactIds.includes(id));
 
   return (
     <Row className="g-4">
-      {loading ? <div>Loading...</div> : groupContacts ? (
+      {isLoading ? <div>Loading...</div> : groupContacts ? (
         <>
           <Col xxl={12}>
             <Row xxl={3}>

@@ -1,37 +1,24 @@
-import { memo, useMemo } from 'react';
+import { useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
 import { ContactDto } from 'src/types/dto/ContactDto';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from 'src/redux/store';
-import { AppDispatch } from 'src/redux/store';
-import { setFilters, useGetContactsQuery } from 'src/redux/contacts';
-import { useGetGroupsQuery } from 'src/redux/groups';
+import { observer } from "mobx-react-lite";
+import { contactsStore } from "src/mobx/contacts/store";
+import { groupsStore } from 'src/mobx/groups/store';
 
-export const ContactListPage = memo(() => {
-  const { data: contacts = [], isLoading } = useGetContactsQuery();
-  const { data: groups = [] } = useGetGroupsQuery();
-  const filters = useSelector((state: RootState) => state.contacts.filters);
-  const dispatch = useDispatch<AppDispatch>();
-
-  const filteredContacts = useMemo(() => contacts.filter((contact) => {
-    const nameMatch = contact.name
-      .toLowerCase()
-      .includes(filters.name.toLowerCase());
-
-    const groupMatch = !filters.groupId ||
-      groups.find(group => group.id === filters.groupId)?.contactIds.includes(contact.id);
-
-    return nameMatch && groupMatch;
-  }), [contacts, filters, groups]);
+export const ContactListPage = observer(() => {
+  const { filteredContacts, isLoading, filters } = contactsStore;
+  const { groups } = groupsStore;
+  
+  useEffect(() => {
+    contactsStore.get();
+    groupsStore.get();
+  }, []);
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
-    dispatch(setFilters({
-      name: fv.name || '',
-      groupId: fv.groupId || ''
-    }));
-  }
+    contactsStore.setFilters(fv.name || '', fv.groupId || '');
+  };
 
   return (
     <Row xxl={1}>
